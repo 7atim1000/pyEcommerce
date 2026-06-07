@@ -1,6 +1,6 @@
 /*
 1- install dependencies and libraries :
-py -m pip install django djangorestframework psycopg2-binary python-dotenv django-cors-headers pillow
+py -m pip install django djangorestframework psycopg2-binary python-dotenv django-cors-headers pillow djangorestframework-simplejwt
 
 1- django-cors-headers > Adds CORS (Cross-Origin Resource Sharing) headers to Django responses, allowing your backend to accept requests from a frontend running on a different domain/port (e.g., React on port 3000 communicating with Django on port 8000)
 2- pillow              > Python images processing library

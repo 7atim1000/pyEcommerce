@@ -1,5 +1,8 @@
 import {useParams} from 'react-router-dom' ;
 import {useEffect, useState} from 'react' ;
+import { useCart } from '../context/CartContext';
+import { FaCartShopping } from "react-icons/fa6";
+
 import { FaLuggageCart } from "react-icons/fa";
 
 function ProductDetails() {
@@ -9,6 +12,8 @@ function ProductDetails() {
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+
+    const { addToCart } = useCart() ;
 
     useEffect(() => {
         fetch(`${BASEURL}/api/products/${id}/`)
@@ -41,6 +46,16 @@ function ProductDetails() {
         return <div>No product found</div>;
     }
 
+
+    const handleAddToCart = () => {
+        if (!localStorage.getItem('access_token')) {
+            window.location.href = '/login' ;
+            return;
+        }
+        addToCart(product.id);
+        // alert("Product added to cart!");
+    }
+
     return (
         <div className ='min-h-screen bg-gray-100 flex justify-center items-center py-10'>
             <div className ='bg-white rounded-2xl shadow--lg p-8 max-w-3xl w-full'>
@@ -53,11 +68,24 @@ function ProductDetails() {
                     <div className ='flex-1'>
                         <h1 className ='text-3xl font-bold text-gray-800 mb-4'>{product.name}</h1>
                         <p className ='text-gray-600 mb-4'>{product.description}</p>
-                        <p className ='text-2xl font-semibold text-green-600 mb-6'>{product.price}</p>
+                        <p className ='text-2xl font-semibold text-green-600 mb-6'>{product.price}<span className ='ml-2 text-sm text-gray-600'>UAE</span></p>
                         
-                        <button className ='w-full bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition'>
-                            Add To Cart <FaLuggageCart className ='text'/>
+                        <button 
+                            // onClick = {()=> addToCart(product.id)} 
+                            onClick = {handleAddToCart}
+                            className ='w-full bg-green-600 text-white hover:bg-green-300 hover:text-green-700 font-bold cursor-pointer px-6 py-2 rounded-lg hover:bg-blue-700 transition'>
+                            Add To Cart <FaCartShopping className ='inline' size='20'/>
                         </button>
+
+                        <div className ='mt-4'>
+                            <a
+                                href="/"
+                                className ='text-green-600 hover:underline'
+                            >
+                                &larr; Back To Home
+                            </a>
+
+                        </div>
                     </div>
                 </div>
             </div>
